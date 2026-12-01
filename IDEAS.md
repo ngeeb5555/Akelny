@@ -35,13 +35,31 @@ product gets used.
    - Predict when each item runs out, so it goes on the list before it's empty
    - Trend charts per product (also in 8-bit style)
 
+### Decisions so far
+- **Display hardware, stage 1:** old Google Pixel 7a mounted on the wall.
+  - Build it as a web app / PWA running full-screen (kiosk browser, screen kept on, on the charger).
+  - Same code can then run on a Pi in Chromium kiosk mode, so moving is cheap.
+- **Display hardware, stage 2 (only if worth it):** Raspberry Pi with either a
+  touchscreen or a screen + physical buttons (buttons suit the 8-bit feel —
+  keep the UI navigable with up/down/select so both input modes work).
+- **Supermarkets:** Delhaize and Albert Heijn. Both show receipts in their phone apps.
+- **Receipt import strategy:**
+  1. Try automatic pull first (check whether either app's receipts can be fetched,
+     e.g. via unofficial/community APIs — needs investigating, may be fragile).
+  2. Fallback: manual upload — share a screenshot / PDF / photo of the receipt from
+     the phone, parse it with OCR, then confirm the matched items.
+  - Build the manual path first; it works for both stores no matter what.
+
 ### Open questions
-- Which supermarkets / apps are used? Do they expose receipts (API, email, export)?
-- Display hardware: reuse an old tablet, or build a dedicated Pi/e-ink panel?
+- Can Delhaize / Albert Heijn receipts be fetched automatically? (to investigate)
+- What format do the in-app receipts export as (PDF, image, share text)?
 - How much manual input is acceptable vs. fully automatic?
 - Single household or multi-user (family members updating from their phones)?
 - Language/locale for product names (e.g. Arabic + English)?
 
 ### Possible first step (MVP)
-Web app shown full-screen on a tablet: manual inventory + 8-bit UI + a shared
-grocery list on the phone. Add receipt import and trend prediction after that.
+1. Web app (PWA) shown full-screen on the Pixel 7a: manual inventory + 8-bit UI.
+2. Shared grocery list on your own phone, synced through a small backend.
+3. Manual receipt upload (Delhaize + AH) → OCR → item matching → purchase history.
+4. Usage trends + "running out soon" predictions.
+5. Investigate automatic receipt pulling; move to the Pi if the phone setup is limiting.
